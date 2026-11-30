@@ -1,5 +1,5 @@
-/* Hunt Global — "Horizon": ova-investment.com's layout, sizes and timing, measured live at 1440x900 and 390x844,
-   in Hunt Global's brand (Hanken Grotesk, JetBrains Mono, blue #5B9BFF horizon). Sizes scale with the viewport the
+/* Talentbridge — "Horizon": ova-investment.com's layout, sizes and timing, measured live at 1440x900 and 390x844,
+   in Talentbridge's brand (Hanken Grotesk, JetBrains Mono, blue #5B9BFF horizon). Sizes scale with the viewport the
    way OVA's do (70.2px h1 at 1440 = 4.875vw, etc.). */
 :root{
   --acc:#5B9BFF; --acc-hi:#9CC7FF;

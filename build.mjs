@@ -1,17 +1,17 @@
-// Hunt Global — Sample 18 "Horizon" — a faithful rebuild of ova-investment.com's structure, pacing and motion
+// Talentbridge — Sample 18 "Horizon" — a faithful rebuild of ova-investment.com's structure, pacing and motion
 // (one long page: horizon-sky hero with a fixed curved band of photo cards that turns through the whole site,
 // a word column under the band, full-screen portfolio chapters, a letter-by-letter manifesto word, a rising dome,
-// a night sky and a contact close) carrying Hunt Global's own copy (huntglobal.co, verbatim), real imagery and brand
+// a night sky and a contact close) carrying Talentbridge's own copy (talentbridge.co, verbatim), real imagery and brand
 // (black/white, Hanken Grotesk, JetBrains Mono labels, blue #5B9BFF as the horizon). No numbering anywhere.
 // Run: node build.mjs  → index.html, 404.html
 import { writeFileSync } from 'node:fs';
 
 const V = 23;
-const MAIL = 'hello@huntglobal.co';
+const MAIL = 'hello@talentbridge.co';
 const amp = s => String(s).replace(/&(?!amp;|#|[a-z]+;)/g, '&amp;');
 const AR = '<i class="ar" aria-hidden="true">↗</i>';
 
-/* ---------- huntglobal.co copy (verbatim) ---------- */
+/* ---------- talentbridge.co copy (verbatim) ---------- */
 const COMPANIES = [
   { id: 'biltflow', name: 'Biltflow', cat: 'Construction Intelligence', site: 'https://biltflow.com/', head: 'The AI operating system for construction.',
     desc: 'The AI operating system for construction — BiltFlow OS™ connects every team, document, estimate, and supplier into one intelligent agentic workflow, from site discovery to project closeout.' },
@@ -19,8 +19,8 @@ const COMPANIES = [
     desc: 'Autonomous AI Agents for enterprise growth — agentic CRM/ERP/HRMS/DMS systems, enterprise RAG (eRAG), AI Agent Workspace, LLM gateway.' },
   { id: 'huntjobs', name: 'HuntJobs', cat: 'AI · Talent Marketplace', site: 'https://huntjobs.ai/', head: 'AI-powered talent matching at scale.',
     desc: 'Your next opportunity, delivered in a heartbeat. An AI-powered jobs marketplace matching professionals with employers globally. Mobile apps available on the App Store and Google Play; used by candidates hired at major global companies.' },
-  { id: 'northstar', name: 'Northstar Humanoids and Robotics', short: 'Northstar', cat: 'Humanoids · Robotics', site: null, head: 'Humanoids for industry.',
-    desc: 'Humanoids for industry. Northstar builds humanoid robotics and operational intelligence for industrial environments, operating from Singapore, Bangalore and San Francisco — orchestrated and governed from Singapore.' },
+  { id: 'skyforge', name: 'Skyforge Humanoids and Robotics', short: 'Skyforge', cat: 'Humanoids · Robotics', site: null, head: 'Humanoids for industry.',
+    desc: 'Humanoids for industry. Skyforge builds humanoid robotics and operational intelligence for industrial environments, operating from Singapore, Bangalore and San Francisco — orchestrated and governed from Singapore.' },
   { id: 'tribe', name: 'Tribe', cat: 'Property and Lifestyle Technology', site: 'https://tribeapp.com.au/', head: 'The intelligent operating system for rental living.',
     desc: 'The AI-powered operating and lifestyle platform for modern rental communities - connecting leasing, residents, property teams and neighbourhood services through one intelligent experience.' }
 ];
@@ -62,14 +62,14 @@ const head = (title, desc) => `<!doctype html>
 const band = Array.from({ length: 16 }, (_, i) => `<div class="card"><img src="/assets/band/b${String(i).padStart(2, '0')}.webp?v=${V}" alt="" decoding="async"></div>`).join('');
 
 /* hero title: line 2 turns through three endings as you scroll, like OVA's "our future. / portfolio. / collaboration."
-   (each ending is taken from huntglobal.co's own lines) */
+   (each ending is taken from talentbridge.co's own lines) */
 const ROT = ['for an autonomous world.', 'that define industries.', 'under one house.'];
 const ARROW_UR = '<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.995 4.067a.5.5 0 0 0-.428-.563l-4.46-.602a.5.5 0 1 0-.133.99l3.963.537-.535 3.964a.5.5 0 1 0 .99.133l.604-4.459Zm-10.692 8.33 10.5-8-.606-.795-10.5 8 .606.796Z"/></svg>';
 const ARROW_D = '<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.646 13.354a.5.5 0 0 0 .708 0l3.182-3.182a.5.5 0 1 0-.708-.708L8 12.293 5.172 9.464a.5.5 0 1 0-.708.708l3.182 3.182ZM7.5 1v12h1V1h-1Z"/></svg>';
 const ARROW_U = '<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.646 1.646a.5.5 0 0 1 .708 0l3.182 3.182a.5.5 0 1 1-.708.708L8 2.707 5.172 5.536a.5.5 0 1 1-.708-.708l3.182-3.182ZM7.5 14V2h1v12h-1Z"/></svg>';
 const btn = (href, label, icon = ARROW_UR, ext = false) => `<a class="c-btn" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span>${label}</span>${icon}</a>`;
 
-const index = `${head('Hunt Global — Building companies for an autonomous world', "Singapore's Global Technology Holding Group. Capital, technology and operating capability under one house — building companies for an autonomous world.")}
+const index = `${head('Talentbridge — Building companies for an autonomous world', "Singapore's Global Technology Holding Group. Capital, technology and operating capability under one house — building companies for an autonomous world.")}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="intro" data-intro aria-hidden="true">${sky('sky--intro')}<span class="intro__mark">${MARK}</span></div>
@@ -83,7 +83,7 @@ const index = `${head('Hunt Global — Building companies for an autonomous worl
       <span class="toggle__label mono"><span data-menulabel>Menu</span></span>
       <span class="toggle__time mono" data-time>--:-- SGT</span>
       <i class="toggle__lines" aria-hidden="true"></i>
-      <span class="toggle__logo">${MARK}<b>hunt global</b></span>
+      <span class="toggle__logo">${MARK}<b>talentbridge</b></span>
     </button>
   </div>
 </header>
@@ -104,7 +104,7 @@ const index = `${head('Hunt Global — Building companies for an autonomous worl
 <div class="band" data-band aria-hidden="true"><div class="band__ring"><div class="band__track" data-track>${band}</div></div></div>
 
 <main id="main">
-<section class="s s--hero" aria-label="Hunt Global">
+<section class="s s--hero" aria-label="Talentbridge">
   <div class="stage">
     <h1 class="h1 hero__t"><span class="hero__l1">Building companies</span><span class="hero__l2"><ul class="rot" data-rot>${ROT.map((w, i) => `<li${i ? '' : ' class="on"'}>${w}</li>`).join('')}</ul></span></h1>
     <p class="sp1 hero__c" data-lines>${amp(WHO)}</p>
@@ -125,12 +125,12 @@ const index = `${head('Hunt Global — Building companies for an autonomous worl
 <section class="s s--man" id="operate" aria-label="How we operate">
   <div class="stage">
     <div class="man">
-      <div class="man__titles"><small class="man__k">Hunt Global</small>
+      <div class="man__titles"><small class="man__k">Talentbridge</small>
         <div class="man__rot">${PRINCIPLES.map(([t], i) => `<h2 class="man__t${i ? '' : ' on'}">${[...t].map((ch, j) => ch === ' ' ? '<span class="sp"> </span>' : `<span class="ch" style="--j:${j}">${amp(ch)}</span>`).join('')}</h2>`).join('')}</div>
       </div>
       <div class="man__cs">${PRINCIPLES.map(([, p], i) => `<p class="man__c${i ? '' : ' on'}">${amp(p)}</p>`).join('')}</div>
     </div>
-    <a class="man__sig" href="#heart"><strong>Hunt Global</strong><br>Singapore HQ</a>
+    <a class="man__sig" href="#heart"><strong>Talentbridge</strong><br>Singapore HQ</a>
   </div>
   <ol class="sr-only">${PRINCIPLES.map(([t, p]) => `<li>${t}: ${amp(p)}</li>`).join('')}</ol>
 </section>
@@ -146,13 +146,13 @@ const index = `${head('Hunt Global — Building companies for an autonomous worl
   <div class="stage">
     <div class="ct">
       <h2 class="h1 ct__t">Contact us</h2>
-      <p class="sp1 ct__p">For investment opportunities, strategic partnerships and portfolio enquiries, speak with Hunt Global. Governed from Singapore.</p>
+      <p class="sp1 ct__p">For investment opportunities, strategic partnerships and portfolio enquiries, speak with Talentbridge. Governed from Singapore.</p>
     </div>
     <footer class="ft">
       <button class="c-btn ft__top" type="button" data-top aria-label="Back to top">${ARROW_U}</button>
       <p class="ft__addr">Level 8, 2 Venture Drive<br>Singapore 608526</p>
       <ul class="ft__btns"><li>${btn(`mailto:${MAIL}`, 'Email')}</li><li>${btn(`mailto:${MAIL}?subject=${encodeURIComponent('Start a conversation')}`, 'Contact')}</li></ul>
-      <p class="ft__copy mono">© 2026 Hunt Global PTE Ltd. All rights reserved.</p>
+      <p class="ft__copy mono">© 2026 Talentbridge PTE Ltd. All rights reserved.</p>
     </footer>
   </div>
 </section>
@@ -163,8 +163,8 @@ const index = `${head('Hunt Global — Building companies for an autonomous worl
 </html>
 `;
 
-const notFound = `${head('Not found — Hunt Global', 'Page not found.')}
-<body class="nf">${sky('sky--hero bg bg--hero on')}<main class="nf__in"><span class="mono">Hunt Global</span><h1 class="h1">Page not found.</h1>${btn('/', 'Back home')}</main></body></html>`;
+const notFound = `${head('Not found — Talentbridge', 'Page not found.')}
+<body class="nf">${sky('sky--hero bg bg--hero on')}<main class="nf__in"><span class="mono">Talentbridge</span><h1 class="h1">Page not found.</h1>${btn('/', 'Back home')}</main></body></html>`;
 
 writeFileSync('index.html', index);
 writeFileSync('404.html', notFound);

@@ -1,4 +1,4 @@
-/* Hunt Global — "Horizon": ova-investment.com's layout and scroll timing (measured live), no WebGL.
+/* Talentbridge — "Horizon": ova-investment.com's layout and scroll timing (measured live), no WebGL.
    Lag-free rules: geometry is measured on load/resize only; each scroll frame works from scrollY; only
    transform/opacity/class changes; the card band turns with ONE transform per frame and drifts only on desktop. */
 (() => {
@@ -57,7 +57,7 @@
     });
   }
 
-  /* manifesto word: OVA's size, unless Hunt Global's longer words would run off the screen */
+  /* manifesto word: OVA's size, unless Talentbridge's longer words would run off the screen */
   function fitMan() {
     const rotEl = $('.man__rot'); if (!rotEl) return;
     rotEl.style.fontSize = '';
